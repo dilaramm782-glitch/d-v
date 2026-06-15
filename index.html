@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinir Savar Paneli 💖</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            transition: transform 0.2s;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #6c757d;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Öfke Sayacı */
+        .bar-container {
+            width: 100%;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 2px solid #ffb3c6;
+        }
+
+        .bar {
+            width: 100%;
+            height: 25px;
+            background: linear-gradient(90deg, #ff4d4d, #ff7675);
+            transition: width 0.3s ease, background-color 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Vurma Butonu */
+        .hit-btn {
+            background: linear-gradient(135deg, #ff0055, #ff50a0);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 0, 85, 0.4);
+            transition: transform 0.1s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .hit-btn:active {
+            transform: scale(0.92);
+            box-shadow: 0 2px 5px rgba(255, 0, 85, 0.4);
+        }
+
+        /* Alttaki Canlı Özür Mesajı */
+        .message-box {
+            margin-top: 20px;
+            min-height: 40px;
+            color: #d90429;
+            font-weight: 600;
+            font-size: 18px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        /* Uçan Kalpler ve Efektler */
+        .heart {
+            position: absolute;
+            color: #ff477e;
+            font-size: 24px;
+            pointer-events: none;
+            animation: flyUp 1.5s linear forwards;
+            z-index: 5;
+        }
+
+        .slap-text {
+            position: absolute;
+            color: #d90429;
+            font-weight: 900;
+            font-size: 28px;
+            font-style: italic;
+            pointer-events: none;
+            animation: popOut 0.6s ease-out forwards;
+            text-shadow: 2px 2px 0px #fff;
+            z-index: 6;
+        }
+
+        @keyframes flyUp {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes popOut {
+            0% { transform: scale(0.3) rotate(-20deg); opacity: 1; }
+            50% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+            100% { transform: scale(1) translateY(-50px) rotate(0deg); opacity: 0; }
+        }
+
+        @keyframes sarsil {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .shake {
+            animation: sarsil 0.15s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <h1 id="title">Aşkım Çok Sinirli! 😡</h1>
+        <p id="subTitle">Hıncını alana kadar bana vurabilirsin... Her vurduğunda seni ne kadar çok sevdiğimi hatırla.</p>
+        
+        <div class="bar-container">
+            <div class="bar" id="rageBar">ÖFKE SEVİYESİ: %100</div>
+        </div>
+
+        <button class="hit-btn" onclick="hitMe()">BANA VUR! 🔨</button>
+
+        <div class="message-box" id="msgBox">Lütfen beni affet... 🥺</div>
+    </div>
+
+    <script>
+        let rage = 100;
+        
+        // Yenilenmiş, tamamen tatlı ve pozitif özür mesajları
+        const messages = [
+            "Ah! Tamam hak ettim... Özür dilerim dünyam 🥺",
+            "Bir kere daha vur ama sonra sarılacağız di mi? 💔",
+            "Seni her şeyden çok seviyorum, gerçekten çok özür dilerim...",
+            "Sen bana vurdukça içimden sadece kalp fışkırıyor! 💕",
+            "Dünyanın en güzel sinirli sevgilisine kocaman bir ÖZÜR! 🌹",
+            "Kalbimin içi, sinirin geçsin diye buradayım 🌸",
+            "Tüm suç bende, sen hep haklısın aşkım... 💖",
+            "Kıyamam sana, bak vurdukça pamuk gibi oluyoruz 🥰",
+            "Gülüşünü sevdiğim, affet hadi beni... ✨"
+        ];
+
+        const hitEffects = ["ÇAT!", "KÜT!", "GÜM!", "ŞRAAK!", "BAM!"];
+
+        function hitMe() {
+            const card = document.getElementById('mainCard');
+            const bar = document.getElementById('rageBar');
+            const msgBox = document.getElementById('msgBox');
+            const title = document.getElementById('title');
+            
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 150);
+
+            if (rage > 0) {
+                rage -= 5;
+                if (rage < 0) rage = 0;
+                bar.style.width = rage + "%";
+                bar.innerText = "ÖFKE SEVİYESİ: %" + rage;
+                
+                if (rage <= 50 && rage > 0) {
+                    bar.style.background = "linear-gradient(90deg, #ffb300, #ffcc00)";
+                    title.innerText = "Yumuşuyor gibiyiz? 🫣";
+                }
+                if (rage === 0) {
+                    bar.style.background = "linear-gradient(90deg, #2ec4b6, #00f5d4)";
+                    bar.innerText = "ÖFKE SIFIRLANDI! 💖";
+                    title.innerText = "Yaşasın, Affedildim! 🥰";
+                    document.getElementById('subTitle').innerText = "Artık tamamen seninim. Seni çok ama çok seviyorum!";
+                }
+            }
+
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            msgBox.innerText = randomMsg;
+
+            createHitText();
+
+            for(let i = 0; i < 3; i++) {
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = ['💖', '❤️', '💕', '🥰', '🌹'][Math.floor(Math.random() * 5)];
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 1 + 1) + "s";
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 1500);
+        }
+
+        function createHitText() {
+            const text = document.createElement('div');
+            text.classList.add('slap-text');
+            text.innerText = hitEffects[Math.floor(Math.random() * hitEffects.length)];
+            
+            text.style.left = (Math.random() * 40 + 30) + "vw";
+            text.style.top = (Math.random() * 40 + 30) + "vh";
+            
+            document.body.appendChild(text);
+            
+            setTimeout(() => {
+                text.remove();
+            }, 600);
+        }
+    </script>
+</body>
+</html>
